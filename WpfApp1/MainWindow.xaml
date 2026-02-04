@@ -5,16 +5,17 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
-        Title="Frappe Bench Controller | DevOps Console" Height="700" Width="1400" WindowStartupLocation="CenterScreen"
+        Title="CL3V | Workspace" Height="900" Width="1400" WindowStartupLocation="CenterScreen"
         Background="#0D1117">
 
     <Window.Resources>
-        <!-- Modern Radio Button Style -->
+        <!-- Modern Radio Button Style (Frozen for performance) -->
         <Style x:Key="ModernRadioButtonStyle" TargetType="RadioButton">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Padding" Value="10"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
@@ -22,7 +23,8 @@
                                 BorderBrush="#30363D" 
                                 BorderThickness="1" 
                                 CornerRadius="6" 
-                                Padding="{TemplateBinding Padding}">
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
                             <ContentPresenter/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -38,7 +40,7 @@
             </Setter>
         </Style>
 
-        <!-- Sidebar Button Style -->
+        <!-- Sidebar Button Style (Optimized) -->
         <Style x:Key="SidebarButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#C9D1D9"/>
@@ -47,6 +49,7 @@
             <Setter Property="Margin" Value="0,0,0,4"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -54,7 +57,8 @@
                                 BorderBrush="#30363D" 
                                 BorderThickness="1" 
                                 CornerRadius="6" 
-                                Padding="{TemplateBinding Padding}">
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -69,125 +73,198 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- Quick Action Button Style (Shared for consistency and performance) -->
+        <Style x:Key="QuickActionButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="#21262D"/>
+            <Setter Property="BorderBrush" Value="#30363D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#30363D"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#3D444D"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="208.5"/>
+            <ColumnDefinition Width="67.333"/>
+            <ColumnDefinition Width="4"/>
+            <ColumnDefinition Width="137.167"/>
             <ColumnDefinition Width="41.5"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <!-- Left Sidebar -->
-        <Border Grid.Column="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,1,0" Grid.ColumnSpan="2">
+        <Border Grid.Column="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,1,0" Grid.ColumnSpan="4">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <!-- Header -->
                 <StackPanel Grid.Row="0" Margin="20,20,20,30">
                     <TextBlock Text="⚡ CL3V" FontSize="20" FontWeight="Bold" Foreground="#58A6FF" Margin="0,0,0,5" Width="119"/>
-                    <TextBlock Text="DevOps Controller" FontSize="12" Foreground="#8B949E" Width="120"/>
+                    <TextBlock Text="DevOps Controller" FontSize="12" Foreground="#8B949E" Width="126"/>
                 </StackPanel>
 
-                <!-- Environment Selection -->
+                <!-- Environment Selection with System Status -->
                 <Border Grid.Row="1" Background="#0D1117" Margin="10,0,10,20" CornerRadius="6" Padding="15">
                     <StackPanel>
                         <TextBlock Text="ENVIRONMENT" FontSize="11" FontWeight="Bold" Foreground="#8B949E" Margin="0,0,0,10"/>
 
                         <RadioButton x:Name="LocalRadio" GroupName="Mode" IsChecked="True" Style="{StaticResource ModernRadioButtonStyle}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🖥️" FontSize="16" Margin="0,0,8,0"/>
-                                <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="🖥️" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1">
                                     <TextBlock Text="Local WSL" FontWeight="SemiBold" Foreground="White"/>
                                     <TextBlock Text="Ubuntu Development" FontSize="10" Foreground="#8B949E"/>
                                 </StackPanel>
-                            </StackPanel>
+                                <Ellipse x:Name="WSLStatusIndicator" Grid.Column="2" Width="8" Height="8" Fill="#3FB950" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            </Grid>
                         </RadioButton>
 
                         <RadioButton x:Name="DockerRadio" GroupName="Mode" Margin="0,10,0,0" Style="{StaticResource ModernRadioButtonStyle}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🐳" FontSize="16" Margin="0,0,8,0"/>
-                                <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="🐳" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1">
                                     <TextBlock Text="Docker" FontWeight="SemiBold" Foreground="White"/>
                                     <TextBlock Text="Containerized" FontSize="10" Foreground="#8B949E"/>
                                 </StackPanel>
-                            </StackPanel>
+                                <Ellipse x:Name="DockerStatusIndicator" Grid.Column="2" Width="8" Height="8" Fill="#8B949E" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            </Grid>
                         </RadioButton>
+                        
+                        <!-- Notes Toggle -->
+                        <Border Margin="0,15,0,0" Background="#30363D" Height="1"/>
+                        <ToggleButton x:Name="NotesToggle" Margin="0,10,0,0" Padding="10" Cursor="Hand"
+                                      Checked="NotesToggle_Checked" Unchecked="NotesToggle_Unchecked">
+                            <ToggleButton.Style>
+                                <Style TargetType="ToggleButton">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderBrush" Value="#30363D"/>
+                                    <Setter Property="BorderThickness" Value="1"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Border Background="{TemplateBinding Background}" 
+                                                        BorderBrush="{TemplateBinding BorderBrush}" 
+                                                        BorderThickness="{TemplateBinding BorderThickness}" 
+                                                        CornerRadius="6" 
+                                                        Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter Property="Background" Value="#238636"/>
+                                                        <Setter Property="BorderBrush" Value="#238636"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#21262D"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ToggleButton.Style>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="📝" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="White"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Notes" FontWeight="SemiBold" Foreground="White"/>
+                                    <TextBlock Text="Quick notepad" FontSize="10" Foreground="#8B949E"/>
+                                </StackPanel>
+                            </Grid>
+                        </ToggleButton>
+                        
+                        <!-- Files Toggle -->
+                        <ToggleButton x:Name="FilesToggle" Margin="0,8,0,0" Padding="10" Cursor="Hand"
+                                      Checked="FilesToggle_Checked" Unchecked="FilesToggle_Unchecked">
+                            <ToggleButton.Style>
+                                <Style TargetType="ToggleButton">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderBrush" Value="#30363D"/>
+                                    <Setter Property="BorderThickness" Value="1"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Border Background="{TemplateBinding Background}" 
+                                                        BorderBrush="{TemplateBinding BorderBrush}" 
+                                                        BorderThickness="{TemplateBinding BorderThickness}" 
+                                                        CornerRadius="6" 
+                                                        Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter Property="Background" Value="#1F6FEB"/>
+                                                        <Setter Property="BorderBrush" Value="#1F6FEB"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#21262D"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ToggleButton.Style>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="📁" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="White"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Files" FontWeight="SemiBold" Foreground="White"/>
+                                    <TextBlock Text="WSL File Browser" FontSize="10" Foreground="#8B949E"/>
+                                </StackPanel>
+                            </Grid>
+                        </ToggleButton>
                     </StackPanel>
                 </Border>
-
-                <!-- System Status -->
-                <Border Grid.Row="2" Background="#0D1117" Margin="10,0,10,20" CornerRadius="6" Padding="15">
-                    <StackPanel>
-                        <TextBlock Text="SYSTEM STATUS" FontSize="11" FontWeight="Bold" Foreground="#8B949E" Margin="0,0,0,10"/>
-
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                            <Ellipse x:Name="WSLStatusIndicator" Width="8" Height="8" Fill="#3FB950" Margin="0,0,8,0"/>
-                            <TextBlock Text="WSL Available" FontSize="12" Foreground="#C9D1D9"/>
-                        </StackPanel>
-
-                        <StackPanel Orientation="Horizontal">
-                            <Ellipse x:Name="DockerStatusIndicator" Width="8" Height="8" Fill="#8B949E" Margin="0,0,8,0"/>
-                            <TextBlock Text="Docker Available" FontSize="12" Foreground="#C9D1D9"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-
-                <!-- Quick Actions -->
-                <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="10,0,10,20">
-                        <TextBlock Text="QUICK ACTIONS" FontSize="11" FontWeight="Bold" Foreground="#8B949E" Margin="5,0,0,10"/>
-
-                        <Button Click="BenchStart_Click" Style="{StaticResource SidebarButtonStyle}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="▶️" FontSize="14" Margin="0,0,10,0" Foreground="#FF4EFF00"/>
-                                <TextBlock Text="Start Services" FontWeight="SemiBold"/>
-                            </StackPanel>
-                        </Button>
-
-                        <Button Click="BenchStop_Click" Style="{StaticResource SidebarButtonStyle}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="⏹️" FontSize="14" Margin="0,0,10,0" Foreground="Red"/>
-                                <TextBlock Text="Stop Services" FontWeight="SemiBold"/>
-                            </StackPanel>
-                        </Button>
-
-                        <Button Click="BenchRestart_Click" Style="{StaticResource SidebarButtonStyle}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🔄" FontSize="14" Margin="0,0,10,0" Foreground="#FFFFEA00"/>
-                                <TextBlock Text="Restart Services" FontWeight="SemiBold"/>
-                            </StackPanel>
-                        </Button>
-
-                        <Separator Margin="0,10" Background="#30363D"/>
-
-                        <Button Click="BenchMigrate_Click" Style="{StaticResource SidebarButtonStyle}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="📦" FontSize="14" Margin="0,0,10,0"/>
-                                <TextBlock Text="Run Migrations" FontWeight="SemiBold"/>
-                            </StackPanel>
-                        </Button>
-
-                        <Button Click="BenchClearCache_Click" Style="{StaticResource SidebarButtonStyle}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🗑️" FontSize="14" Margin="0,0,10,0"/>
-                                <TextBlock Text="Clear Cache" FontWeight="SemiBold"/>
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
-                </ScrollViewer>
 
                 <!-- Settings Button -->
-                <Button Grid.Row="4" Click="OpenSettings_Click" Margin="10,10,10,20" Padding="15,12" Background="#21262D" 
-                        BorderBrush="#30363D" BorderThickness="1" Cursor="Hand">
+                <Button Grid.Row="2" Click="OpenSettings_Click" Margin="10,10,10,20" Padding="15,12" Background="#21262D" 
+                        BorderBrush="#30363D" BorderThickness="1" Cursor="Hand" VerticalAlignment="Bottom">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <TextBlock Text="⚙️" FontSize="14" Margin="0,0,10,0"/>
+                        <TextBlock Text="⚙️" FontSize="14" Margin="0,0,10,0" Foreground="White"/>
                         <TextBlock Text="Settings" FontWeight="SemiBold" Foreground="White"/>
                     </StackPanel>
                 </Button>
@@ -195,89 +272,472 @@
         </Border>
 
         <!-- Main Content Area -->
-        <Grid Grid.Column="2">
+        <Grid Grid.Column="4">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- Top Status Bar -->
-            <Border Grid.Row="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,0,1" Padding="20,15">
+            <!-- Top Status Bar with Quick Actions -->
+            <Border x:Name="StatusBar" Grid.Row="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,0,1" Padding="20,10">
                 <Grid>
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <StackPanel Grid.Column="0">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,15,0">
                         <TextBlock x:Name="StatusText" Text="Ready" FontSize="16" FontWeight="SemiBold" Foreground="#58A6FF"/>
-                        <TextBlock x:Name="PathText" Text="" FontSize="11" Foreground="#8B949E" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="PathText" Text="" FontSize="11" Foreground="#8B949E" Margin="0,2,0,0"/>
                     </StackPanel>
 
-                    <Button Grid.Column="1" Click="ClearConsole_Click" Padding="12,8" Background="#21262D" 
+                    <!-- Quick Actions - Horizontal (Left side) -->
+                    <StackPanel x:Name="QuickActionsPanel" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Click="BenchStart_Click" ToolTip="Start Services" Style="{StaticResource QuickActionButtonStyle}" Margin="0,0,4,0">
+                            <TextBlock Text="▶️" FontSize="14" Foreground="#3FB950"/>
+                        </Button>
+                        <Button Click="BenchStop_Click" ToolTip="Stop Services" Style="{StaticResource QuickActionButtonStyle}" Margin="0,0,4,0">
+                            <TextBlock Text="⏹️" FontSize="14" Foreground="#F85149"/>
+                        </Button>
+                        <Button Click="BenchRestart_Click" ToolTip="Restart Services" Style="{StaticResource QuickActionButtonStyle}" Margin="0,0,4,0">
+                            <TextBlock Text="🔄" FontSize="14" Foreground="#F0E68C"/>
+                        </Button>
+                        <Button Click="BenchBuild_Click" ToolTip="Build Assets" Style="{StaticResource QuickActionButtonStyle}" Margin="0,0,4,0">
+                            <TextBlock Text="🔨" FontSize="14" Foreground="#A371F7"/>
+                        </Button>
+                        <Button Click="BenchMigrate_Click" ToolTip="Run Migrations" Style="{StaticResource QuickActionButtonStyle}" Margin="0,0,4,0">
+                            <TextBlock Text="📦" FontSize="14" Foreground="#58A6FF"/>
+                        </Button>
+                        <Button Click="BenchClearCache_Click" ToolTip="Clear Cache" Style="{StaticResource QuickActionButtonStyle}">
+                            <TextBlock Text="🗑️" FontSize="14" Foreground="#FFA657"/>
+                        </Button>
+                    </StackPanel>
+
+                    <Button x:Name="ClearLogsButton" Grid.Column="3" Click="ClearConsole_Click" Padding="10,6" Background="#21262D" 
                             BorderBrush="#30363D" BorderThickness="1" Cursor="Hand" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="🧹" FontSize="12" Margin="0,0,8,0"/>
-                            <TextBlock Text="Clear Logs" Foreground="White" FontSize="12"/>
+                            <TextBlock Text="🧹" FontSize="12" Margin="0,0,6,0" Foreground="White"/>
+                            <TextBlock Text="Clear Logs" Foreground="White" FontSize="11"/>
                         </StackPanel>
                     </Button>
                 </Grid>
             </Border>
 
             <!-- Console Area with Tabs -->
-            <Grid Grid.Row="1">
+            <Grid x:Name="ConsoleArea" Grid.Row="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="2*" MinHeight="100"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="1*"/>
+                    <RowDefinition x:Name="CommandRowDefinition" Height="1*" MinHeight="0"/>
                 </Grid.RowDefinitions>
 
                 <!-- Bench Output Section -->
-                <Border Grid.Row="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,0,1" Padding="20,12">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="📊" FontSize="14" Margin="0,0,10,0"/>
-                        <TextBlock Text="BENCH OUTPUT" FontSize="12" FontWeight="Bold" Foreground="#8B949E" VerticalAlignment="Center"/>
-                        <Border Background="#1F6FEB" CornerRadius="10" Padding="6,2" Margin="10,0,0,0">
-                            <TextBlock Text="LIVE" FontSize="9" FontWeight="Bold" Foreground="White"/>
+                <Border Grid.Row="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,0,1" Padding="20,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <TextBlock Text="📊" FontSize="14" Margin="0,0,10,0" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="BENCH OUTPUT" FontSize="12" FontWeight="Bold" Foreground="#8B949E" VerticalAlignment="Center"/>
+                            <Border Background="#1F6FEB" CornerRadius="10" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="LIVE" FontSize="9" FontWeight="Bold" Foreground="White"/>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Search Box -->
+                        <Border Grid.Column="2" Background="#21262D" CornerRadius="4" BorderBrush="#30363D" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="🔍" FontSize="12" Foreground="#8B949E" 
+                                           VerticalAlignment="Center" Margin="8,0,5,0"/>
+                                <TextBox x:Name="SearchBox" Grid.Column="1" 
+                                         Background="Transparent" 
+                                         Foreground="#C9D1D9" 
+                                         BorderThickness="0" 
+                                         FontSize="11"
+                                         Padding="0,6"
+                                         VerticalAlignment="Center"
+                                         CaretBrush="#58A6FF"
+                                         KeyDown="SearchBox_KeyDown"
+                                         TextChanged="SearchBox_TextChanged"/>
+                                <TextBlock x:Name="SearchResultsCount" Grid.Column="2" Text="" FontSize="10" 
+                                           Foreground="#8B949E" VerticalAlignment="Center" Margin="5,0"/>
+                                <Button Grid.Column="3" x:Name="SearchPrevBtn" Click="SearchPrev_Click" 
+                                        Padding="4,2" Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                        ToolTip="Previous (Shift+Enter)">
+                                    <TextBlock Text="▲" FontSize="10" Foreground="#8B949E"/>
+                                </Button>
+                                <Button Grid.Column="4" x:Name="SearchNextBtn" Click="SearchNext_Click" 
+                                        Padding="4,2" Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                        ToolTip="Next (Enter)" Margin="0,0,4,0">
+                                    <TextBlock Text="▼" FontSize="10" Foreground="#8B949E"/>
+                                </Button>
+                            </Grid>
                         </Border>
-                    </StackPanel>
+                    </Grid>
                 </Border>
 
                 <Border Grid.Row="1" Background="#0D1117" Margin="10">
-                    <ScrollViewer x:Name="ConsoleScrollViewer" VerticalScrollBarVisibility="Auto" Padding="10">
+                    <ScrollViewer x:Name="ConsoleScrollViewer" 
+                                  VerticalScrollBarVisibility="Auto" 
+                                  Padding="10"
+                                  VirtualizingPanel.IsVirtualizing="True"
+                                  VirtualizingPanel.VirtualizationMode="Recycling"
+                                  ScrollViewer.IsDeferredScrollingEnabled="True">
                         <TextBox x:Name="ConsoleOutput" 
                                  Background="Transparent" 
-                                 Foreground="#3FB950" 
+                                 Foreground="#C9D1D9" 
                                  FontFamily="Cascadia Code, Consolas, Courier New" 
                                  FontSize="12" 
                                  IsReadOnly="True" 
                                  TextWrapping="Wrap"
                                  BorderThickness="0"
-                                 Padding="0"/>
+                                 Padding="0"
+                                 IsUndoEnabled="False"
+                                 UndoLimit="0"
+                                 MaxLength="500000"
+                                 IsInactiveSelectionHighlightEnabled="True"
+                                 SelectionBrush="#1F6FEB"/>
                     </ScrollViewer>
                 </Border>
 
-                <!-- Command Execution Section -->
-                <Border Grid.Row="2" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,1,0,1" Padding="20,12">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="⚡" FontSize="14" Margin="0,0,10,0"/>
-                        <TextBlock Text="COMMAND EXECUTION" FontSize="12" FontWeight="Bold" Foreground="#8B949E" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Border>
+                <!-- Resizable Splitter -->
+                <GridSplitter Grid.Row="2" Height="5" HorizontalAlignment="Stretch" 
+                              Background="#30363D" Cursor="SizeNS" 
+                              ResizeDirection="Rows" ShowsPreview="True"/>
 
-                <Border Grid.Row="3" Background="#0D1117" Margin="10,0,10,10">
-                    <ScrollViewer x:Name="CommandScrollViewer" VerticalScrollBarVisibility="Auto" Padding="10">
-                        <TextBox x:Name="CommandOutput" 
+                <!-- Command Execution Section (Collapsible) -->
+                <Grid x:Name="CommandSection" Grid.Row="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Command Header with Toggle -->
+                    <Border Grid.Row="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,0,1" Padding="20,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚡" FontSize="14" Margin="0,0,10,0" Foreground="White"/>
+                                <TextBlock Text="TERMINAL" FontSize="12" FontWeight="Bold" Foreground="#8B949E" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" x:Name="ToggleCommandSection" Click="ToggleCommandSection_Click" 
+                                    Padding="8,4" Background="#21262D" BorderBrush="#30363D" BorderThickness="1" Cursor="Hand">
+                                <TextBlock x:Name="ToggleCommandIcon" Text="▼" Foreground="White" FontSize="10"/>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!-- Command Output -->
+                    <Border x:Name="CommandOutputBorder" Grid.Row="1" Background="#0D1117" Margin="10,5,10,0">
+                        <ScrollViewer x:Name="CommandScrollViewer" 
+                                      VerticalScrollBarVisibility="Auto" 
+                                      Padding="10"
+                                      VirtualizingPanel.IsVirtualizing="True"
+                                      VirtualizingPanel.VirtualizationMode="Recycling"
+                                      ScrollViewer.IsDeferredScrollingEnabled="True">
+                            <TextBox x:Name="CommandOutput" 
+                                     Background="Transparent" 
+                                     Foreground="#FFA657" 
+                                     FontFamily="Cascadia Code, Consolas, Courier New" 
+                                     FontSize="11" 
+                                     IsReadOnly="True" 
+                                     TextWrapping="Wrap"
+                                     BorderThickness="0"
+                                     Padding="0"
+                                     IsUndoEnabled="False"
+                                     UndoLimit="0"
+                                     MaxLength="200000"/>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Command Input -->
+                    <Border x:Name="CommandInputBorder" Grid.Row="2" Background="#161B22" Margin="10,5,10,10" CornerRadius="6" Padding="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                <TextBlock x:Name="TerminalEnvLabel" Text="wsl" FontFamily="Cascadia Code, Consolas" FontSize="11" 
+                                           Foreground="#58A6FF" VerticalAlignment="Center"/>
+                                <TextBlock Text=":" FontFamily="Cascadia Code, Consolas" FontSize="11" 
+                                           Foreground="#8B949E" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TerminalPathLabel" Text="~" FontFamily="Cascadia Code, Consolas" FontSize="11" 
+                                           Foreground="#A371F7" VerticalAlignment="Center" MaxWidth="200" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text=" $" FontFamily="Cascadia Code, Consolas" FontSize="12" 
+                                           Foreground="#3FB950" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="Bold"/>
+                            </StackPanel>
+                            <TextBox x:Name="CommandInput" Grid.Column="1" 
+                                     Background="Transparent" 
+                                     Foreground="#C9D1D9" 
+                                     FontFamily="Cascadia Code, Consolas, Courier New" 
+                                     FontSize="12" 
+                                     BorderThickness="0"
+                                     Padding="0,10"
+                                     VerticalAlignment="Center"
+                                     CaretBrush="#58A6FF"
+                                     KeyDown="CommandInput_KeyDown"/>
+                            <Button x:Name="StopProcessButton" Grid.Column="2" Click="StopProcess_Click" Padding="8,8" Margin="5" 
+                                    Background="#F85149" BorderThickness="0" Cursor="Hand" ToolTip="Stop Process (Ctrl+C)"
+                                    Visibility="Collapsed">
+                                <TextBlock Text="⏹" Foreground="White" FontSize="12"/>
+                            </Button>
+                            <Button Grid.Column="3" Click="ExecuteCommand_Click" Padding="12,8" Margin="5" 
+                                    Background="#238636" BorderThickness="0" Cursor="Hand" ToolTip="Execute (Enter)">
+                                <TextBlock Text="▶" Foreground="White" FontSize="12"/>
+                            </Button>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+            
+            <!-- Notes Panel (Hidden by default) -->
+            <Grid x:Name="NotesPanel" Grid.Row="1" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Notes Header -->
+                <Border Grid.Row="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,0,1" Padding="20,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <TextBlock Text="📝" FontSize="14" Margin="0,0,10,0" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="NOTES" FontSize="12" FontWeight="Bold" Foreground="#8B949E" VerticalAlignment="Center"/>
+                            <Border Background="#238636" CornerRadius="10" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="AUTO-SAVE" FontSize="9" FontWeight="Bold" Foreground="White"/>
+                            </Border>
+                        </StackPanel>
+                        
+                        <!-- Notes Search Box -->
+                        <Border Grid.Column="2" Background="#21262D" CornerRadius="4" BorderBrush="#30363D" BorderThickness="1" Margin="0,0,10,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="🔍" FontSize="12" Foreground="#8B949E" 
+                                           VerticalAlignment="Center" Margin="8,0,5,0"/>
+                                <TextBox x:Name="NotesSearchBox" Grid.Column="1" 
+                                         Background="Transparent" 
+                                         Foreground="#C9D1D9" 
+                                         BorderThickness="0" 
+                                         FontSize="11"
+                                         Padding="0,6"
+                                         VerticalAlignment="Center"
+                                         CaretBrush="#58A6FF"
+                                         KeyDown="NotesSearchBox_KeyDown"
+                                         TextChanged="NotesSearchBox_TextChanged"/>
+                                <TextBlock x:Name="NotesSearchResultsCount" Grid.Column="2" Text="" FontSize="10" 
+                                           Foreground="#8B949E" VerticalAlignment="Center" Margin="5,0"/>
+                                <Button Grid.Column="3" x:Name="NotesSearchPrevBtn" Click="NotesSearchPrev_Click" 
+                                        Padding="4,2" Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                        ToolTip="Previous (Shift+Enter)">
+                                    <TextBlock Text="▲" FontSize="10" Foreground="#8B949E"/>
+                                </Button>
+                                <Button Grid.Column="4" x:Name="NotesSearchNextBtn" Click="NotesSearchNext_Click" 
+                                        Padding="4,2" Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                        ToolTip="Next (Enter)" Margin="0,0,4,0">
+                                    <TextBlock Text="▼" FontSize="10" Foreground="#8B949E"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+                        
+                        <TextBlock x:Name="NotesCharCount" Grid.Column="3" Text="0 characters" FontSize="10" 
+                                   Foreground="#8B949E" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                
+                <!-- Notes Editor -->
+                <Border Grid.Row="1" Background="#0D1117" Margin="10">
+                    <ScrollViewer x:Name="NotesScrollViewer" VerticalScrollBarVisibility="Auto" Padding="10">
+                        <TextBox x:Name="NotesTextBox" 
                                  Background="Transparent" 
-                                 Foreground="#FFA657" 
+                                 Foreground="#C9D1D9" 
                                  FontFamily="Cascadia Code, Consolas, Courier New" 
-                                 FontSize="11" 
-                                 IsReadOnly="True" 
+                                 FontSize="13" 
                                  TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 AcceptsTab="True"
                                  BorderThickness="0"
-                                 Padding="0"/>
+                                 Padding="5"
+                                 CaretBrush="#58A6FF"
+                                 TextChanged="NotesTextBox_TextChanged"
+                                 VerticalScrollBarVisibility="Auto"
+                                 IsInactiveSelectionHighlightEnabled="True"
+                                 SelectionBrush="#238636"/>
                     </ScrollViewer>
+                </Border>
+            </Grid>
+            
+            <!-- Files Panel (Hidden by default) -->
+            <Grid x:Name="FilesPanel" Grid.Row="1" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Files Header -->
+                <Border Grid.Row="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,0,1" Padding="15,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <TextBlock Text="📁" FontSize="14" Margin="0,0,10,0" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="SAVED FILES" FontSize="12" FontWeight="Bold" Foreground="#8B949E" VerticalAlignment="Center"/>
+                            <Border Background="#1F6FEB" CornerRadius="10" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="PINNED" FontSize="9" FontWeight="Bold" Foreground="White"/>
+                            </Border>
+                        </StackPanel>
+                        
+                        <!-- Add File Input -->
+                        <Border Grid.Column="1" Background="#21262D" CornerRadius="4" BorderBrush="#30363D" BorderThickness="1" Margin="15,0,10,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="📄" FontSize="12" Foreground="#8B949E" 
+                                           VerticalAlignment="Center" Margin="8,0,5,0"/>
+                                <TextBox x:Name="FilesPathBox" Grid.Column="1" 
+                                         Background="Transparent" 
+                                         Foreground="#C9D1D9" 
+                                         BorderThickness="0" 
+                                         FontSize="11"
+                                         FontFamily="Cascadia Code, Consolas"
+                                         Padding="0,6"
+                                         VerticalAlignment="Center"
+                                         CaretBrush="#58A6FF"
+                                         KeyDown="FilesPathBox_KeyDown"
+                                         ToolTip="Enter WSL path (file or folder) and press Enter or click Add"/>
+                            </Grid>
+                        </Border>
+                        
+                        <!-- Add Button -->
+                        <Button Grid.Column="2" x:Name="FilesAddBtn" Click="FilesAdd_Click" Padding="8,4" Margin="0,0,10,0"
+                                Background="#238636" BorderThickness="0" Cursor="Hand" ToolTip="Add File">
+                            <TextBlock Text="+ Add" FontSize="11" Foreground="White" FontWeight="SemiBold"/>
+                        </Button>
+                        
+                        <!-- File Count -->
+                        <TextBlock x:Name="FilesCount" Grid.Column="3" Text="0 files" FontSize="10" 
+                                   Foreground="#8B949E" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                
+                <!-- Files List -->
+                <Border Grid.Row="1" Background="#0D1117" Margin="10">
+                    <Grid>
+                        <!-- Empty State -->
+                        <StackPanel x:Name="FilesEmptyState" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="📂" FontSize="48" HorizontalAlignment="Center" Foreground="#30363D"/>
+                            <TextBlock Text="No files or folders saved yet" FontSize="14" Foreground="#8B949E" HorizontalAlignment="Center" Margin="0,10,0,5"/>
+                            <TextBlock Text="Add WSL paths above (files or folders)" FontSize="11" Foreground="#6E7681" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Examples:" FontSize="10" Foreground="#484F58" HorizontalAlignment="Center" Margin="0,10,0,2"/>
+                            <TextBlock Text="~/frappe-bench/apps/myapp/hooks.py" FontSize="10" Foreground="#58A6FF" HorizontalAlignment="Center"
+                                       FontFamily="Cascadia Code, Consolas"/>
+                            <TextBlock Text="~/frappe-bench/apps/myapp/" FontSize="10" Foreground="#58A6FF" HorizontalAlignment="Center"
+                                       FontFamily="Cascadia Code, Consolas"/>
+                        </StackPanel>
+                        
+                        <!-- Files ListBox -->
+                        <ListBox x:Name="FilesListBox" 
+                                 Background="Transparent" 
+                                 BorderThickness="0"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 MouseDoubleClick="FilesListBox_MouseDoubleClick"
+                                 KeyDown="FilesListBox_KeyDown">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="Foreground" Value="#C9D1D9"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="Margin" Value="0,1"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border Background="{TemplateBinding Background}" 
+                                                        Padding="{TemplateBinding Padding}"
+                                                        CornerRadius="4">
+                                                    <ContentPresenter/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter Property="Background" Value="#1F6FEB"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#21262D"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Icon}" FontSize="16" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#C9D1D9"
+                                                       FontFamily="Cascadia Code, Consolas" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding FullPath}" FontSize="10" Foreground="#8B949E"
+                                                       FontFamily="Cascadia Code, Consolas" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="2" Click="FileOpen_Click" Tag="{Binding FullPath}"
+                                                Padding="6,4" Margin="5,0" Background="#238636" BorderThickness="0" Cursor="Hand" ToolTip="Open in VS Code">
+                                            <TextBlock Text="📝" FontSize="12"/>
+                                        </Button>
+                                        <Button Grid.Column="3" Click="FileRemove_Click" Tag="{Binding FullPath}"
+                                                Padding="6,4" Background="#F85149" BorderThickness="0" Cursor="Hand" ToolTip="Remove from list">
+                                            <TextBlock Text="✕" FontSize="12" Foreground="White"/>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
                 </Border>
             </Grid>
         </Grid>

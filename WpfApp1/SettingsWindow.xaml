@@ -147,7 +147,7 @@
         <Border Grid.Row="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,0,1" Padding="30,20">
             <StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <TextBlock Text="??" FontSize="24" Margin="0,0,10,0" Foreground="#FF949494"/>
+                    <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="24" Margin="0,0,10,0" Foreground="#58A6FF" VerticalAlignment="Center"/>
                     <TextBlock Text="Configuration" FontSize="24" FontWeight="Bold" Foreground="#58A6FF" VerticalAlignment="Center"/>
                 </StackPanel>
                 <TextBlock Text="Configure your Frappe Bench environments" FontSize="12" Foreground="#8B949E"/>
@@ -162,7 +162,7 @@
                 <Border Background="#161B22" BorderBrush="#30363D" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,20">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                            <TextBlock Text="???" FontSize="18" Margin="0,0,10,0" Foreground="#FF949494"/>
+                            <TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" FontSize="18" Margin="0,0,10,0" Foreground="#58A6FF" VerticalAlignment="Center"/>
                             <TextBlock Text="LOCAL WSL CONFIGURATION" FontSize="14" FontWeight="Bold" Foreground="#8B949E" VerticalAlignment="Center"/>
                         </StackPanel>
 
@@ -180,7 +180,7 @@
                 <Border Background="#161B22" BorderBrush="#30363D" BorderThickness="1" CornerRadius="8" Padding="20">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                            <TextBlock Text="??" FontSize="18" Margin="0,0,10,0" Foreground="#FF949494"/>
+                            <TextBlock Text="&#xE74C;" FontFamily="Segoe MDL2 Assets" FontSize="18" Margin="0,0,10,0" Foreground="#58A6FF" VerticalAlignment="Center"/>
                             <TextBlock Text="DOCKER CONFIGURATION" FontSize="14" FontWeight="Bold" Foreground="#8B949E" VerticalAlignment="Center"/>
                         </StackPanel>
 

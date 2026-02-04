@@ -10,6 +10,8 @@ namespace WpfApp1
         public string DockerContainerName { get; set; } = "devcontainer-v15-frappe-1";
         public string DockerBenchPath { get; set; } = "frappe-bench";
         public string SudoPassword { get; set; } = "";
+        public string Notes { get; set; } = "";
+        public List<string> SavedFiles { get; set; } = new();
 
         private static string GetSettingsPath()
         {
@@ -18,6 +20,8 @@ namespace WpfApp1
             Directory.CreateDirectory(folder);
             return Path.Combine(folder, "settings.json");
         }
+        
+        public static string GetSettingsFilePath() => GetSettingsPath();
 
         public static AppSettings Load()
         {
@@ -27,7 +31,10 @@ namespace WpfApp1
                 if (File.Exists(path))
                 {
                     var json = File.ReadAllText(path);
-                    return JsonSerializer.Deserialize<AppSettings>(json) ?? new AppSettings();
+                    var loaded = JsonSerializer.Deserialize<AppSettings>(json) ?? new AppSettings();
+                    // Ensure SavedFiles is never null
+                    loaded.SavedFiles ??= new List<string>();
+                    return loaded;
                 }
             }
             catch { }
@@ -38,6 +45,9 @@ namespace WpfApp1
         {
             try
             {
+                // Ensure SavedFiles is never null before saving
+                settings.SavedFiles ??= new List<string>();
+                
                 var path = GetSettingsPath();
                 var json = JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true });
                 File.WriteAllText(path, json);
